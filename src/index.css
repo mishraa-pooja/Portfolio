@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply m-0 p-0 overflow-x-hidden bg-got-black text-white;
+    font-family: 'Crimson Text', serif;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4af37' d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E"), auto;
+  }
+  
+  canvas {
+    @apply block;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+    @apply font-bold;
+  }
+
+  p {
+    font-family: 'Crimson Text', serif;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply min-h-screen w-full relative flex items-center justify-center;
+  }
+
+  .glass-panel {
+    @apply bg-black bg-opacity-40 backdrop-blur-md border border-got-gold border-opacity-20 rounded-lg p-8;
+    box-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.1);
+  }
+
+  .btn-royal {
+    @apply px-8 py-4 bg-gradient-to-r from-got-gold to-got-bronze text-got-black font-cinzel font-bold uppercase tracking-wider rounded border-2 border-got-gold transition-all duration-300 cursor-pointer;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-royal:hover {
+    @apply scale-105 shadow-2xl;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5),
+                 0 0 20px rgba(212, 175, 55, 0.3),
+                 0 0 30px rgba(212, 175, 55, 0.2);
+  }
+
+  .ember-particle {
+    @apply absolute rounded-full bg-gradient-to-t from-orange-500 to-yellow-300;
+    width: 4px;
+    height: 4px;
+    animation: ember 8s ease-in-out infinite;
+  }
+
+  .rune-text {
+    font-family: 'IM Fell DW Pica', serif;
+    @apply text-got-gold;
+  }
+
+  .scroll-indicator {
+    @apply absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce;
+  }
+
+  .medieval-border {
+    border-image: repeating-linear-gradient(
+      45deg,
+      #d4af37,
+      #d4af37 10px,
+      transparent 10px,
+      transparent 20px,
+      #8B6914 20px,
+      #8B6914 30px,
+      transparent 30px,
+      transparent 40px
+    ) 1;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 1px solid #d4af37;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #d4af37, #8B6914);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #e5c158, #9c7515);
+}
+
+/* Loading Animation */
+@keyframes torch-flicker {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.95); }
+}
+
+.torch-light {
+  animation: torch-flicker 2s ease-in-out infinite;
+}
+
+/* Particle Effects */
+@keyframes drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(100px) translateY(-100vh);
+  }
+}
+
+.snow-particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+
+/* Glow Effects */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Rune Hover Effect */
+.rune-card {
+  @apply relative transition-all duration-500 transform;
+}
+
+.rune-card:hover {
+  @apply scale-110 z-10;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+}
+
+/* Medieval Text Selection */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #d4af37;
+}
+
+/* Parchment Effect */
+.parchment {
+  background: linear-gradient(
+    to bottom,
+    rgba(205, 180, 140, 0.1),
+    rgba(139, 105, 20, 0.1)
+  );
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Fire Glow */
+@keyframes fire-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.8),
+                0 0 40px rgba(255, 69, 0, 0.6),
+                0 0 60px rgba(255, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 140, 0, 1),
+                0 0 60px rgba(255, 69, 0, 0.8),
+                0 0 90px rgba(255, 0, 0, 0.6);
+  }
+}
+
+.fire-glow {
+  animation: fire-glow 3s ease-in-out infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* Stagger Animation */
+.stagger-item {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+.stagger-item:nth-child(6) { animation-delay: 0.6s; }
