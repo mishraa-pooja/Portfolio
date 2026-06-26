@@ -1,14 +1,14 @@
-# House Mishra — Game of Thrones Portfolio
+# House Mishra — MLOps Portfolio
 
 *"Code is Coming"*
 
-Cinematic 3D Game of Thrones themed portfolio for **Pooja Mishra** — Software Engineer & DevOps Warrior.
+Game of Thrones–themed portfolio for **Pooja Mishra** — MLOps & Platform Engineer. Content-first layout with a subtle starfield background; medieval styling without heavy 3D distractions.
 
-## Features
+## Highlights
 
-- React Three Fiber 3D scenes (Iron Throne realm, skills arsenal, battle experience)
-- Medieval UI with particle effects, audio, and section navigation
-- Highlights platform engineering work: GPUaaS, FMS, MCMP, Knative, Kafka
+- **MLOps & LLMaaS** — Llama, Granite embeddings, KubeRay, NVIDIA NIM, RayServe
+- **Platform engineering** — GPUaaS, FMS, MCMP, Knative, Kafka, Argo Workflows
+- **Recent work** — Finance RAG pipeline, GPU cluster model deployments, S3 data gateway
 
 ## Quick Start
 
@@ -19,24 +19,28 @@ npm run build    # production build → dist/
 npm run preview  # preview production build
 ```
 
-## Deploy to Vercel
+## Deploy to Vercel (recommended)
 
-1. Push this repo to GitHub
-2. Import at [vercel.com](https://vercel.com) → New Project → select repository
+1. Push this repo to GitHub (`mishraa-pooja/Portfolio`)
+2. Go to [vercel.com](https://vercel.com) → **New Project** → import the repository
 3. Framework preset: **Vite**
 4. Build command: `npm run build`
 5. Output directory: `dist`
-6. Deploy
+6. Deploy — no environment variables required
 
-No environment variables required.
+`vercel.json` is included for SPA routing.
+
+## Deploy to GitHub Pages
+
+1. In `vite.config.js`, set `base: '/Portfolio/'` (repo name)
+2. Run `npm run deploy` (uses `gh-pages` to publish `dist/`)
 
 ## Tech Stack
 
 - React 18 + Vite 5
-- Three.js / React Three Fiber / Drei
-- Tailwind CSS
-- Framer Motion, GSAP
+- Three.js (lightweight ambient background only)
+- Tailwind CSS · Framer Motion
 
 ---
 
-**House Mishra** · [GitHub](https://github.com/mishraa-pooja) · [LinkedIn](https://linkedin.com/in/poojamishra)
+**Pooja Mishra** · [GitHub](https://github.com/mishraa-pooja) · [LinkedIn](https://linkedin.com/in/poojamishra) · [Email](mailto:poojaaa.mishraa@gmail.com)

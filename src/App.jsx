@@ -1,13 +1,8 @@
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import LoadingScreen from './components/LoadingScreen'
 import Navigation from './components/Navigation'
-import HeroScene from './scenes/HeroScene'
-import AboutScene from './scenes/AboutScene'
-import SkillsScene from './scenes/SkillsScene'
-import ExperienceScene from './scenes/ExperienceScene'
-import ProjectsScene from './scenes/ProjectsScene'
-import ContactScene from './scenes/ContactScene'
+import AmbientScene from './scenes/AmbientScene'
 import AudioControls from './components/AudioControls'
 import ParticleSystem from './components/ParticleSystem'
 import useAudioManager from './hooks/useAudioManager'
@@ -19,7 +14,6 @@ function App() {
   const { toggleAudio, isPlaying } = useAudioManager()
 
   useEffect(() => {
-    // Simulate loading
     const interval = setInterval(() => {
       setLoadingProgress(prev => {
         if (prev >= 100) {
@@ -34,47 +28,38 @@ function App() {
     return () => clearInterval(interval)
   }, [])
 
-  const handleSectionChange = (section) => {
-    setCurrentSection(section)
-  }
-
   return (
     <>
       {isLoading && <LoadingScreen progress={loadingProgress} />}
-      
-      <div className="fixed inset-0 z-0">
+
+      <div className="fixed inset-0 z-0 bg-got-black">
         <Canvas
-          shadows
-          camera={{ position: [0, 0, 5], fov: 75 }}
+          camera={{ position: [0, 0, 5], fov: 60 }}
           gl={{ antialias: true, alpha: true }}
+          dpr={[1, 1.5]}
         >
-          <Suspense fallback={null}>
-            {currentSection === 'hero' && <HeroScene />}
-            {currentSection === 'about' && <AboutScene />}
-            {currentSection === 'skills' && <SkillsScene />}
-            {currentSection === 'experience' && <ExperienceScene />}
-            {currentSection === 'projects' && <ProjectsScene />}
-            {currentSection === 'contact' && <ContactScene />}
-          </Suspense>
+          <AmbientScene />
         </Canvas>
+        <div className="absolute inset-0 bg-gradient-to-b from-got-black/40 via-transparent to-got-black/80 pointer-events-none" />
       </div>
 
       <ParticleSystem type="embers" />
-      <ParticleSystem type="snow" />
-      
-      <Navigation 
-        currentSection={currentSection} 
-        onSectionChange={handleSectionChange} 
+
+      <Navigation
+        currentSection={currentSection}
+        onSectionChange={setCurrentSection}
       />
-      
-      <AudioControls 
-        isPlaying={isPlaying} 
-        onToggle={toggleAudio} 
-      />
+
+      <AudioControls isPlaying={isPlaying} onToggle={toggleAudio} />
 
       <main className="relative z-10 pointer-events-none">
         <div className="pointer-events-auto">
-          {currentSection === 'hero' && <HeroContent onExplore={() => handleSectionChange('about')} />}
+          {currentSection === 'hero' && (
+            <HeroContent
+              onExplore={() => setCurrentSection('about')}
+              onContact={() => setCurrentSection('contact')}
+            />
+          )}
           {currentSection === 'about' && <AboutContent />}
           {currentSection === 'skills' && <SkillsContent />}
           {currentSection === 'experience' && <ExperienceContent />}
@@ -86,64 +71,94 @@ function App() {
   )
 }
 
-// Hero Content Component
-const HeroContent = ({ onExplore }) => (
+const HeroContent = ({ onExplore, onContact }) => (
   <section className="section-container">
-    <div className="text-center space-y-8 fade-in">
-      <h1 className="text-7xl md:text-9xl font-cinzel font-black text-got-gold text-glow animate-glow">
+    <div className="text-center space-y-8 fade-in max-w-5xl px-4">
+      <p className="text-sm md:text-base font-cinzel text-got-bronze uppercase tracking-[0.3em]">
+        MLOps · Platform Engineering · LLMaaS
+      </p>
+      <h1 className="text-6xl md:text-8xl font-cinzel font-black text-got-gold text-glow">
         POOJA MISHRA
       </h1>
-      <p className="text-2xl md:text-4xl font-im-fell text-got-gold opacity-80">
-        Software Engineer & DevOps Warrior
+      <p className="text-2xl md:text-3xl font-im-fell text-got-gold opacity-90">
+        MLOps & Platform Engineer
       </p>
-      <div className="text-xl md:text-2xl max-w-3xl mx-auto px-4 italic font-crimson">
-        "In the game of code, you either deploy or you debug. There is no middle ground."
-      </div>
-      <div className="flex gap-6 justify-center pt-8">
+      <p className="text-lg md:text-xl max-w-3xl mx-auto font-crimson text-white/80 leading-relaxed">
+        Deploying large language models and embedding workloads to GPU clusters,
+        building RAG pipelines, and owning end-to-end platform flows from
+        development through production.
+      </p>
+      <div className="flex flex-wrap gap-4 justify-center pt-4">
         <button onClick={onExplore} className="btn-royal">
           Enter the Realm
         </button>
-        <button onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} 
-                className="btn-royal bg-transparent text-got-gold hover:bg-got-gold hover:text-got-black">
+        <a
+          href="/PoojaMishraJune2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-royal bg-transparent text-got-gold hover:bg-got-gold hover:text-got-black inline-block"
+        >
+          View Scroll (Resume)
+        </a>
+        <button
+          onClick={onContact}
+          className="btn-royal bg-transparent text-got-gold hover:bg-got-gold hover:text-got-black"
+        >
           Send a Raven
         </button>
       </div>
-      <div className="scroll-indicator">
-        <span className="text-got-gold text-sm uppercase tracking-wider">Scroll to Explore</span>
-        <svg className="w-6 h-6 text-got-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+      <div className="flex flex-wrap justify-center gap-3 pt-2">
+        {['Llama 3.3', 'Granite Embeddings', 'KubeRay', 'Knative', 'Kafka', 'Argo Workflows'].map(tag => (
+          <span key={tag} className="px-3 py-1 text-sm border border-got-gold/30 rounded-full text-got-gold/90 font-cinzel">
+            {tag}
+          </span>
+        ))}
       </div>
     </div>
   </section>
 )
 
-// About Content Component
 const AboutContent = () => (
   <section className="section-container">
     <div className="glass-panel max-w-6xl mx-4 fade-in parchment">
-      <h2 className="text-5xl font-cinzel text-got-gold mb-8 text-center">The Maester's Chronicle</h2>
+      <h2 className="text-4xl md:text-5xl font-cinzel text-got-gold mb-8 text-center">The Maester&apos;s Chronicle</h2>
       <div className="grid md:grid-cols-2 gap-12">
         <div className="space-y-6">
-          <div className="text-8xl text-got-gold opacity-30 font-cinzel leading-none">I</div>
           <p className="text-lg font-crimson leading-relaxed">
-            In the vast realm of technology, I stand as a skilled <strong className="text-got-gold">Software Engineer</strong> and 
-            <strong className="text-got-gold"> DevOps practitioner</strong>, wielding the ancient arts of code and the modern weapons 
-            of cloud infrastructure.
+            I am a <strong className="text-got-gold">DevOps & MLOps engineer</strong> with 5+ years
+            of experience shipping reliable platforms on Kubernetes, AWS, and GPU-backed clusters.
+            At Cisco, I build and operate <strong className="text-got-gold">LLMaaS</strong> and{' '}
+            <strong className="text-got-gold">GPUaaS</strong> workflows — from model serving with
+            NVIDIA NIM and KubeRay to consumer onboarding, observability, and production promotion.
           </p>
           <p className="text-lg font-crimson leading-relaxed">
-            Since Q2FY26, my focus has been GPUaaS, FMS, MCMP, and LLMaaS platform workflows — building 
-            client-demanded capabilities, reducing manual operations, and ensuring changes move safely from 
-            development to production. I have grown from contributing individual components to owning broader 
-            flows with <strong className="text-got-gold">business impact</strong>.
+            Since Q2FY26, I have owned high-impact platform flows: S3 data connections for GPU
+            workloads, FMS promotions across environments, Kafka-driven consumer sync, Knative
+            validation guardrails, and InfraDash alerting — reducing manual operations and moving
+            capabilities safely from dev to production.
+          </p>
+          <p className="text-lg font-crimson leading-relaxed">
+            Recently I have been deploying <strong className="text-got-gold">Llama</strong> and{' '}
+            <strong className="text-got-gold">Granite embedding</strong> models to GPU clusters,
+            and built a <strong className="text-got-gold">finance RAG pipeline</strong> for document
+            retrieval and question answering.
           </p>
         </div>
         <div className="space-y-4">
-          <h3 className="text-2xl font-cinzel text-got-gold mb-4">The Maester's Chain</h3>
-          <div className="grid grid-cols-2 gap-4">
-            {['Kubernetes', 'Knative', 'Kafka', 'Python', 'Docker', 'AWS', 'React', 'CI/CD'].map((skill, i) => (
-              <div key={skill} className="stagger-item glass-panel text-center p-4 hover:scale-105 transition-transform">
-                <span className="text-got-gold font-cinzel">{skill}</span>
+          <h3 className="text-2xl font-cinzel text-got-gold mb-4">Core Domains</h3>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              'MLOps / LLMaaS',
+              'GPU Orchestration',
+              'Kubernetes',
+              'Knative',
+              'Kafka',
+              'Argo Workflows',
+              'Kubeflow',
+              'CI/CD & GitOps',
+            ].map(skill => (
+              <div key={skill} className="stagger-item glass-panel text-center p-3 hover:scale-105 transition-transform">
+                <span className="text-got-gold font-cinzel text-sm">{skill}</span>
               </div>
             ))}
           </div>
@@ -153,52 +168,56 @@ const AboutContent = () => (
   </section>
 )
 
-// Skills Content Component
 const SkillsContent = () => {
   const skills = {
-    frontend: [
-      { name: 'JavaScript', level: 95, icon: '🗡️' },
-      { name: 'React', level: 90, icon: '🛡️' },
-      { name: 'Vue.js', level: 85, icon: '🏹' },
-      { name: 'TypeScript', level: 88, icon: '⚔️' }
+    mlops: [
+      { name: 'LLM Serving (NIM / RayServe)', level: 92 },
+      { name: 'KubeRay & GPU Scheduling', level: 90 },
+      { name: 'RAG Pipelines', level: 88 },
+      { name: 'Kubeflow & Argo Workflows', level: 85 },
     ],
-    backend: [
-      { name: 'Python', level: 92, icon: '🐍' },
-      { name: 'Node.js', level: 87, icon: '⚡' },
-      { name: 'Java', level: 80, icon: '☕' },
-      { name: 'Go', level: 75, icon: '🐹' }
+    platform: [
+      { name: 'Kubernetes', level: 93 },
+      { name: 'Knative', level: 88 },
+      { name: 'Kafka Event Pipelines', level: 88 },
+      { name: 'Terraform / IaC', level: 85 },
     ],
-    devops: [
-      { name: 'Kubernetes', level: 90, icon: '⚙️' },
-      { name: 'Knative', level: 85, icon: '🏰' },
-      { name: 'Kafka', level: 88, icon: '📜' },
-      { name: 'Docker', level: 93, icon: '🐳' }
-    ]
+    engineering: [
+      { name: 'Python', level: 92 },
+      { name: 'Go', level: 78 },
+      { name: 'Docker & CI/CD', level: 93 },
+      { name: 'Observability (Grafana/Prometheus)', level: 87 },
+    ],
+  }
+
+  const labels = {
+    mlops: 'MLOps & Model Serving',
+    platform: 'Platform & Cloud',
+    engineering: 'Engineering & Automation',
   }
 
   return (
     <section className="section-container">
       <div className="max-w-7xl mx-4 fade-in">
-        <h2 className="text-5xl font-cinzel text-got-gold mb-12 text-center">Arsenal of Skills</h2>
+        <h2 className="text-4xl md:text-5xl font-cinzel text-got-gold mb-4 text-center">Arsenal of Skills</h2>
+        <p className="text-center text-white/70 font-crimson mb-10 max-w-2xl mx-auto">
+          Specialized in taking ML workloads from notebook to production — GPU allocation,
+          model cache readiness, endpoint health, and platform automation.
+        </p>
         <div className="grid md:grid-cols-3 gap-8">
           {Object.entries(skills).map(([category, items]) => (
-            <div key={category} className="glass-panel space-y-6">
-              <h3 className="text-2xl font-cinzel text-got-gold capitalize text-center mb-6">
-                {category === 'frontend' && '⚔️ Frontend Weapons'}
-                {category === 'backend' && '🐉 Backend Dragons'}
-                {category === 'devops' && '☁️ Cloud Kingdoms'}
+            <div key={category} className="glass-panel space-y-5">
+              <h3 className="text-xl font-cinzel text-got-gold text-center mb-4">
+                {labels[category]}
               </h3>
-              {items.map((skill, i) => (
+              {items.map(skill => (
                 <div key={skill.name} className="stagger-item space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="flex items-center gap-2 text-lg">
-                      <span className="text-2xl">{skill.icon}</span>
-                      <span className="font-cinzel">{skill.name}</span>
-                    </span>
-                    <span className="text-got-gold font-bold">{skill.level}%</span>
+                  <div className="flex justify-between items-center gap-2">
+                    <span className="font-cinzel text-sm md:text-base">{skill.name}</span>
+                    <span className="text-got-gold font-bold text-sm">{skill.level}%</span>
                   </div>
                   <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
-                    <div 
+                    <div
                       className="h-full bg-gradient-to-r from-got-gold to-got-bronze transition-all duration-1000"
                       style={{ width: `${skill.level}%` }}
                     />
@@ -213,55 +232,68 @@ const SkillsContent = () => {
   )
 }
 
-// Experience Content Component
 const ExperienceContent = () => {
   const experiences = [
     {
-      title: 'Platform Engineer — GPUaaS, FMS & MCMP',
-      company: 'The Cloud Citadel',
-      period: 'Q2FY26 — Present',
-      description: 'Owning end-to-end platform flows across GPUaaS, FMS, MCMP, and CPP — from client-demanded features through stage and production promotion.',
+      title: 'Software Engineer III — MLOps & Platform',
+      company: 'Cisco Systems',
+      period: 'Nov 2024 — Present',
+      description:
+        'Building GPU Kubernetes LLM serving workflows with NVIDIA NIM, KubeRay, and RayServe. Deploying Llama 3.3 70B, GPT-OSS 120B, Nemotron, and Granite embedding models to production GPU clusters.',
       achievements: [
-        'End-to-end S3 data connection for GPUaaS workloads',
-        'Led FMS promotion from dev → stage → production',
-        'SIP/CPP consumer CRUD onboarding with MCMP visibility',
-        'Knative validation guardrails against duplicate client IDs',
-        'Kafka-driven AIS-FMS consumer sync to cluster',
-        'InfraDash alerts to Webex on CPP consumer failures'
-      ]
+        'Multi-GPU model serving: Ray worker placement, GPU allocation, cache readiness',
+        'Argo Workflows for LLMaaS user onboarding across 30+ users',
+        'KubeFlow S3 data connection for notebook & pipeline dataset access',
+        'Go-based Knative service for APISIX consumer validation (−40% form errors)',
+        'OAuth 2.0 via Dex with fine-grained RBAC on Kubernetes',
+      ],
     },
     {
-      title: 'Software & DevOps Engineer',
-      company: 'House Mishra',
-      period: 'Ongoing',
-      description: 'Full-stack development, cloud orchestration, and automation across Kubernetes, event-driven systems, and platform observability.',
+      title: 'Software Engineer II — DevOps & Automation',
+      company: 'Cisco Systems',
+      period: 'Nov 2022 — Oct 2024',
+      description:
+        'Automated infrastructure, CI/CD, and platform operations across AWS and Kubernetes environments.',
       achievements: [
-        'Kubernetes services & Knative automation',
-        'Kafka-based event pipelines',
-        'CI/CD and release readiness ownership',
-        'Cross-team validation across platform boundaries'
-      ]
-    }
+        'NetApp Trident K8s deployment via GitHub Actions & IaC (−60% setup time)',
+        'Containerised Java/Spring Boot services — 50% faster response times',
+        'Terraform + AWS CI/CD pipelines — 40% faster deployments',
+        'Ceph OS upgrades, Venafi SSL rotation via GitLab CI & Ansible Tower',
+      ],
+    },
+    {
+      title: 'Platform Engineering — GPUaaS, FMS & MCMP',
+      company: 'Recent Focus (Q2FY26)',
+      period: '2025 — Present',
+      description:
+        'Owning end-to-end platform flows: client-demanded GPUaaS features, FMS promotion, and consumer lifecycle automation.',
+      achievements: [
+        'End-to-end S3 data connection for GPUaaS workloads',
+        'Led FMS promotion dev → stage → production in MCMP',
+        'SIP/CPP consumer CRUD with MCMP usage visibility',
+        'Kafka AIS-FMS consumer sync & InfraDash → Webex alerts',
+      ],
+    },
   ]
 
   return (
     <section className="section-container">
       <div className="max-w-5xl mx-4 fade-in">
-        <h2 className="text-5xl font-cinzel text-got-gold mb-12 text-center">Battle Experience</h2>
+        <h2 className="text-4xl md:text-5xl font-cinzel text-got-gold mb-12 text-center">Battle Experience</h2>
         <div className="space-y-8">
           {experiences.map((exp, i) => (
-            <div key={i} className="stagger-item glass-panel hover:scale-102 transition-transform">
+            <div key={i} className="stagger-item glass-panel hover:scale-[1.01] transition-transform">
               <div className="flex flex-col md:flex-row gap-6">
-                <div className="md:w-1/4">
-                  <div className="text-got-gold font-cinzel text-lg">{exp.period}</div>
+                <div className="md:w-1/4 shrink-0">
+                  <div className="text-got-gold font-cinzel text-sm md:text-base">{exp.period}</div>
                 </div>
                 <div className="md:w-3/4 space-y-4">
-                  <h3 className="text-2xl font-cinzel text-got-gold">{exp.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-cinzel text-got-gold">{exp.title}</h3>
                   <p className="text-got-bronze font-bold">{exp.company}</p>
-                  <p className="font-crimson text-lg">{exp.description}</p>
+                  <p className="font-crimson text-base md:text-lg leading-relaxed">{exp.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {exp.achievements.map((achievement, j) => (
-                      <span key={j} className="px-3 py-1 bg-got-gold bg-opacity-20 border border-got-gold rounded-full text-sm">
+                      <span key={j} className="px-3 py-1 bg-got-gold bg-opacity-20 border border-got-gold rounded-full text-xs md:text-sm">
                         {achievement}
                       </span>
                     ))}
@@ -276,122 +308,134 @@ const ExperienceContent = () => {
   )
 }
 
-// Projects Content Component
 const ProjectsContent = () => {
   const projects = [
     {
-      title: 'GPUaaS S3 Data Gateway',
+      title: 'Finance Document RAG Pipeline',
+      sigil: '📜',
+      description:
+        'End-to-end retrieval-augmented generation pipeline for finance document Q&A — ingestion, chunking, embedding with Granite, vector retrieval, and LLM-powered answering.',
+      tech: ['RAG', 'Granite Embeddings', 'Llama', 'Python', 'Vector DB'],
+      highlight: true,
+    },
+    {
+      title: 'GPU Cluster LLM Deployment',
       sigil: '🐲',
-      description: 'End-to-end S3 data connection for GPUaaS — a client-demanded capability linking object storage to GPU workloads from configuration through backend validation.',
-      tech: ['GPUaaS', 'S3', 'Kubernetes', 'Platform APIs'],
-      github: 'https://github.com/mishraa-pooja',
-      demo: '#'
+      description:
+        'Production deployment of Llama 3.3 70B and large-model workloads on GPU Kubernetes clusters using NVIDIA NIM, KubeRay, RayService, and RayCluster.',
+      tech: ['Llama 3.3', 'NVIDIA NIM', 'KubeRay', 'Kubernetes', 'GPU'],
+      highlight: true,
     },
     {
-      title: 'FMS Promotion Pipeline',
+      title: 'Granite Embedding Model Serving',
+      sigil: '⚡',
+      description:
+        'Deploying IBM Granite embedding models to GPU clusters for semantic search and RAG retrieval — covering scheduling, health checks, and endpoint availability.',
+      tech: ['Granite', 'Embeddings', 'GPU', 'MLOps', 'RayServe'],
+      highlight: true,
+    },
+    {
+      title: 'GPUaaS S3 Data Gateway',
       sigil: '🏰',
-      description: 'Led FMS changes from development through stage to production in MCMP — coordination, validation, and safe promotion without breaking dependent workflows.',
-      tech: ['FMS', 'MCMP', 'Release Engineering', 'CI/CD'],
-      github: 'https://github.com/mishraa-pooja',
-      demo: '#'
+      description:
+        'Client-demanded S3 data connection for GPUaaS — linking object storage to GPU workloads with K8s-native credential handling and namespace-level config.',
+      tech: ['GPUaaS', 'S3', 'Kubeflow', 'Kubernetes'],
     },
     {
-      title: 'Consumer Onboarding Realm',
+      title: 'LLMaaS Onboarding Workflows',
       sigil: '⚔️',
-      description: 'SIP/CPP consumer CRUD, Knative duplicate-ID validation, and Kafka-driven AIS-FMS sync — event-driven automation keeping platform and cluster state aligned.',
-      tech: ['Knative', 'Kafka', 'CPP', 'MCMP'],
-      github: 'https://github.com/mishraa-pooja',
-      demo: '#'
+      description:
+        'Argo Workflows for seamless LLMaaS user onboarding with dynamic resource provisioning through the Control Plane UI — 30+ users supported.',
+      tech: ['Argo Workflows', 'LLMaaS', 'Control Plane', 'Automation'],
     },
     {
-      title: 'InfraDash Watchtower',
-      sigil: '📊',
-      description: 'Operational alerting when CPP consumer creation fails — Webex notifications via InfraDash for faster detection and fewer silent failures.',
-      tech: ['InfraDash', 'Observability', 'Webex', 'Alerting'],
-      github: 'https://github.com/mishraa-pooja',
-      demo: '#'
-    }
+      title: 'Consumer Lifecycle Automation',
+      sigil: '🛡️',
+      description:
+        'Knative duplicate-ID validation, SIP/CPP consumer CRUD, and Kafka-driven AIS-FMS sync keeping platform and cluster state aligned.',
+      tech: ['Knative', 'Kafka', 'CPP', 'MCMP', 'Go'],
+    },
   ]
 
   return (
-    <section className="section-container">
+    <section className="section-container py-16">
       <div className="max-w-7xl mx-4 fade-in">
-        <h2 className="text-5xl font-cinzel text-got-gold mb-12 text-center">Conquered Realms</h2>
-        <div className="grid md:grid-cols-2 gap-8">
+        <h2 className="text-4xl md:text-5xl font-cinzel text-got-gold mb-4 text-center">Conquered Realms</h2>
+        <p className="text-center text-white/70 font-crimson mb-10">
+          Platform engineering and MLOps work — from RAG pipelines to GPU model serving at scale.
+        </p>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, i) => (
-            <div key={i} className="stagger-item glass-panel hover:scale-105 transition-all rune-card">
-              <div className="text-6xl text-center mb-4">{project.sigil}</div>
-              <h3 className="text-2xl font-cinzel text-got-gold text-center mb-4">{project.title}</h3>
-              <p className="font-crimson mb-6">{project.description}</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.tech.map((tech, j) => (
-                  <span key={j} className="px-3 py-1 bg-got-gold bg-opacity-10 border border-got-gold rounded text-sm">
+            <div
+              key={i}
+              className={`stagger-item glass-panel hover:scale-[1.02] transition-all rune-card ${
+                project.highlight ? 'border-got-gold/50' : ''
+              }`}
+            >
+              <div className="text-4xl mb-3">{project.sigil}</div>
+              <h3 className="text-xl font-cinzel text-got-gold mb-3">{project.title}</h3>
+              <p className="font-crimson text-sm md:text-base mb-4 leading-relaxed">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map(tech => (
+                  <span key={tech} className="px-2 py-1 bg-got-gold bg-opacity-10 border border-got-gold/40 rounded text-xs">
                     {tech}
                   </span>
                 ))}
               </div>
-              <div className="flex gap-4">
-                <a href={project.demo} className="btn-royal flex-1 text-center text-sm py-2">
-                  View Kingdom
-                </a>
-                <a href={project.github} className="btn-royal bg-transparent text-got-gold hover:bg-got-gold hover:text-got-black flex-1 text-center text-sm py-2">
-                  Battle Code
-                </a>
-              </div>
             </div>
           ))}
+        </div>
+        <div className="text-center mt-10">
+          <a
+            href="https://github.com/mishraa-pooja"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-royal inline-block"
+          >
+            View GitHub Repositories
+          </a>
         </div>
       </div>
     </section>
   )
 }
 
-// Contact Content Component
 const ContactContent = () => (
   <section className="section-container">
     <div className="glass-panel max-w-4xl mx-4 fade-in">
-      <h2 className="text-5xl font-cinzel text-got-gold mb-8 text-center">Send a Raven</h2>
-      <p className="text-center text-lg mb-8 font-crimson">
-        The realm awaits your message. Send word via raven, and I shall respond with the speed of Arya's blade.
+      <h2 className="text-4xl md:text-5xl font-cinzel text-got-gold mb-6 text-center">Send a Raven</h2>
+      <p className="text-center text-lg mb-8 font-crimson text-white/80">
+        Open to MLOps, platform engineering, and LLM infrastructure roles.
+        Reach out for collaborations or to discuss GPU/LLM platform work.
       </p>
-      <form className="space-y-6">
-        <div>
-          <label className="block text-got-gold font-cinzel mb-2">Your Name</label>
-          <input type="text" className="w-full px-4 py-3 bg-black bg-opacity-50 border border-got-gold rounded focus:outline-none focus:ring-2 focus:ring-got-gold" placeholder="Lord/Lady..." />
-        </div>
-        <div>
-          <label className="block text-got-gold font-cinzel mb-2">Raven's Return Address</label>
-          <input type="email" className="w-full px-4 py-3 bg-black bg-opacity-50 border border-got-gold rounded focus:outline-none focus:ring-2 focus:ring-got-gold" placeholder="lord@winterfell.north" />
-        </div>
-        <div>
-          <label className="block text-got-gold font-cinzel mb-2">Purpose of Audience</label>
-          <select className="w-full px-4 py-3 bg-black bg-opacity-50 border border-got-gold rounded focus:outline-none focus:ring-2 focus:ring-got-gold">
-            <option>Form an Alliance (Job Opportunity)</option>
-            <option>Discuss a Quest (Project Collaboration)</option>
-            <option>Seek Council (Consultation)</option>
-            <option>General Discourse</option>
-          </select>
-        </div>
-        <div>
-          <label className="block text-got-gold font-cinzel mb-2">Your Message</label>
-          <textarea rows="5" className="w-full px-4 py-3 bg-black bg-opacity-50 border border-got-gold rounded focus:outline-none focus:ring-2 focus:ring-got-gold" placeholder="Write your message here..."></textarea>
-        </div>
-        <button type="submit" className="btn-royal w-full">
-          🐦‍⬛ Send Raven
-        </button>
-      </form>
-      <div className="grid md:grid-cols-3 gap-6 mt-12">
+      <div className="grid md:grid-cols-3 gap-6">
         {[
-          { icon: '📧', title: 'Electronic Raven', value: 'pooja@houseofcode.dev', href: 'mailto:pooja@houseofcode.dev' },
-          { icon: '💼', title: 'Professional Court', value: 'linkedin.com/in/poojamishra', href: 'https://linkedin.com/in/poojamishra' },
-          { icon: '⚔️', title: 'Code Repository', value: 'github.com/mishraa-pooja', href: 'https://github.com/mishraa-pooja' }
+          { icon: '📧', title: 'Email', value: 'poojaaa.mishraa@gmail.com', href: 'mailto:poojaaa.mishraa@gmail.com' },
+          { icon: '💼', title: 'LinkedIn', value: 'linkedin.com/in/poojamishra', href: 'https://linkedin.com/in/poojamishra' },
+          { icon: '⚔️', title: 'GitHub', value: 'github.com/mishraa-pooja', href: 'https://github.com/mishraa-pooja' },
         ].map((method, i) => (
-          <a key={i} href={method.href} target="_blank" rel="noopener noreferrer" className="text-center space-y-2 hover:opacity-90 transition-opacity">
+          <a
+            key={i}
+            href={method.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel text-center space-y-2 hover:scale-105 transition-transform p-6"
+          >
             <div className="text-4xl">{method.icon}</div>
             <div className="font-cinzel text-got-gold">{method.title}</div>
-            <div className="text-sm opacity-80">{method.value}</div>
+            <div className="text-sm opacity-80 break-all">{method.value}</div>
           </a>
         ))}
+      </div>
+      <div className="mt-10 text-center">
+        <a
+          href="/PoojaMishraJune2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-royal inline-block"
+        >
+          Download Resume (PDF)
+        </a>
       </div>
     </div>
   </section>

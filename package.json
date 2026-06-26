@@ -1,7 +1,7 @@
 {
   "name": "got-portfolio-3d",
   "version": "1.0.0",
-  "description": "Cinematic 3D Game of Thrones inspired developer portfolio",
+  "description": "MLOps & Platform Engineer portfolio — Game of Thrones themed, content-first",
   "type": "module",
   "scripts": {
     "dev": "vite",

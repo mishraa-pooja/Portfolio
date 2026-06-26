@@ -6,7 +6,7 @@ const ParticleSystem = ({ type = 'embers' }) => {
   useEffect(() => {
     if (!containerRef.current) return
 
-    const particleCount = type === 'embers' ? 30 : 50
+    const particleCount = type === 'embers' ? 12 : 25
     const particles = []
 
     for (let i = 0; i < particleCount; i++) {
@@ -39,7 +39,7 @@ const ParticleSystem = ({ type = 'embers' }) => {
     <div 
       ref={containerRef}
       className="fixed inset-0 pointer-events-none z-5 overflow-hidden"
-      style={{ opacity: type === 'snow' ? 0.3 : 0.6 }}
+      style={{ opacity: type === 'snow' ? 0.2 : 0.25 }}
     />
   )
 }

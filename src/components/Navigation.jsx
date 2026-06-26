@@ -7,7 +7,7 @@ const Navigation = ({ currentSection, onSectionChange }) => {
   const sections = [
     { id: 'hero', name: 'The Throne Room', icon: '👑' },
     { id: 'about', name: "The Maester's Chronicle", icon: '📜' },
-    { id: 'skills', name: 'Arsenal of Skills', icon: '⚔️' },
+    { id: 'skills', name: 'MLOps Arsenal', icon: '⚔️' },
     { id: 'experience', name: 'Battle Experience', icon: '🛡️' },
     { id: 'projects', name: 'Conquered Realms', icon: '🏰' },
     { id: 'contact', name: 'Send a Raven', icon: '🐦‍⬛' }
@@ -35,7 +35,7 @@ const Navigation = ({ currentSection, onSectionChange }) => {
         <div className="p-8 border-b border-got-gold text-center">
           <div className="text-6xl mb-4">⚔️</div>
           <h1 className="text-2xl font-cinzel text-got-gold mb-2">HOUSE MISHRA</h1>
-          <p className="text-sm font-im-fell text-got-bronze italic">"Code is Coming"</p>
+          <p className="text-sm font-im-fell text-got-bronze italic">MLOps & Platform Engineering</p>
         </div>
 
         {/* Navigation Links */}
@@ -63,14 +63,20 @@ const Navigation = ({ currentSection, onSectionChange }) => {
         {/* Social Links */}
         <div className="p-6 border-t border-got-gold mt-auto">
           <div className="flex justify-center gap-6">
-            {['💼', '⚔️', '🐦'].map((icon, i) => (
+            {[
+              { icon: '💼', href: 'https://linkedin.com/in/poojamishra', title: 'LinkedIn' },
+              { icon: '⚔️', href: 'https://github.com/mishraa-pooja', title: 'GitHub' },
+              { icon: '📧', href: 'mailto:poojaaa.mishraa@gmail.com', title: 'Email' },
+            ].map((link, i) => (
               <a
                 key={i}
-                href="#"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-3xl text-got-gold hover:scale-125 transition-transform"
-                title={['LinkedIn', 'GitHub', 'Twitter'][i]}
+                title={link.title}
               >
-                {icon}
+                {link.icon}
               </a>
             ))}
           </div>
